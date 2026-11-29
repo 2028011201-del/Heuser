@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>I2C Smart Room Monitor | Muhammad Sohaib</title>
+  <link rel="stylesheet" href="/static/site.css">
+  <style>
+    .embedded-hero{padding:30px;border:1px solid #465174;border-radius:22px;background:linear-gradient(135deg,#192544,#171e35);margin:28px 0}
+    .embedded-hero h1{font-size:clamp(2.3rem,7vw,4.6rem);line-height:.98;letter-spacing:-.06em;margin:12px 0}
+    .embedded-hero h1 span{color:#92a7ff}
+    .chip{display:inline-block;padding:7px 11px;border-radius:999px;background:#29375e;color:#cbd5ff;font-size:.76rem;font-weight:800;letter-spacing:.08em}
+    .embedded-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+    .embedded-card{padding:22px;border:1px solid #3e4b6d;border-radius:17px;background:#151d34}
+    .embedded-card h2{margin-top:0;color:#a9b8ff}
+    .embedded-card p,.embedded-card li{color:#c1cbe2;line-height:1.65}
+    .parts{padding-left:20px}
+    .pin-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+    .pin-table td,.pin-table th{padding:10px;text-align:left;border-bottom:1px solid #394665}
+    .pin-table th{color:#aabaff}
+    .proof-panel{min-height:170px;display:grid;place-items:center;text-align:center;border:1px dashed #7180aa;border-radius:16px;padding:22px;color:#c8d2ee;background:#10182b}
+    .project-button{display:inline-block;padding:16px 24px;border-radius:14px;background:#93a7ff;color:#11182d;text-decoration:none;font-weight:900;margin:14px 0}
+    .pending{color:#ffdf9b;font-size:.9rem}
+    @media(max-width:680px){.embedded-grid{grid-template-columns:1fr}.pin-table{font-size:.78rem}}
+  </style>
+</head>
+<body>
+<main class="api-shell">
+  <a class="back" href="/">← BACK HOME</a>
+  <p class="eyebrow">CS CRP · HOMEWORK 10</p>
+  <section class="embedded-hero">
+    <span class="chip">ESP32 · I2C TECHNOLOGY</span>
+    <h1>SMART ROOM<br><span>MONITOR</span></h1>
+    <p class="intro">One two-wire bus connects four devices: a motion sensor, a real-time clock, an OLED graph display and an LCD clock.</p>
+  </section>
+
+  <div class="embedded-grid">
+    <section class="embedded-card">
+      <h2>Project overview</h2>
+      <p>The ESP32 scans the I2C bus at startup and reports every detected device address in the Serial Monitor. The MPU6050 normally shares address 0x68 with the DS1307, so its AD0 pin is connected to 3.3V to move it to 0x69. The OLED shows live roll and pitch readings with a scrolling tilt graph, while the LCD displays the DS1307 time. All four devices communicate over the same SDA and SCL wires.</p>
+    </section>
+    <section class="embedded-card">
+      <h2>Parts used</h2>
+      <ul class="parts">
+        <li>ESP32 DevKit V1</li>
+        <li>SSD1306 128×64 OLED (0x3C)</li>
+        <li>MPU6050 accelerometer/gyroscope (0x69)</li>
+        <li>DS1307 real-time clock (0x68)</li>
+        <li>LCD1602 I2C display (0x27)</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="embedded-card">
+    <h2>Wiring / pin table</h2>
+    <table class="pin-table">
+      <thead><tr><th>ESP32 connection</th><th>Devices</th></tr></thead>
+      <tbody>
+        <tr><td>GPIO 21 (SDA)</td><td>All four I2C SDA pins</td></tr>
+        <tr><td>GPIO 22 (SCL)</td><td>All four I2C SCL pins</td></tr>
+        <tr><td>3.3V</td><td>OLED, MPU6050 VCC and AD0</td></tr>
+        <tr><td>5V / VIN</td><td>DS1307 and LCD1602 VCC</td></tr>
+        <tr><td>GND</td><td>Common ground for all modules</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="embedded-card" style="margin-top:16px">
+    <h2>How I pushed I2C to its full extent</h2>
+    <p>Instead of reading just one device, this project connects four I2C devices to the same two-wire bus and scans the complete address range at startup. It demonstrates address-conflict handling by moving the MPU6050 from 0x68 to 0x69 with its AD0 pin, leaving the DS1307 at 0x68. It then continuously reads sensor and clock data, updates two displays, draws a scrolling graph, and reports device status and live readings through the Serial Monitor.</p>
+  </section>
+
+  <section class="embedded-card" style="margin-top:16px">
+    <h2>Simulation proof</h2>
+    <div class="proof-panel">
+      <div>
+        <strong>Wokwi screenshot will appear here</strong>
+        <p>Capture the running circuit with the OLED, LCD and Serial Monitor visible after starting the simulation.</p>
+      </div>
+    </div>
+    <p class="pending">Public Wokwi share link is pending the first save and test in your Wokwi account.</p>
+    <a class="project-button" href="https://wokwi.com/esp32" target="_blank" rel="noopener">OPEN WOKWI ESP32 PROJECT EDITOR ↗</a>
+  </section>
+
+  <a class="home-link" href="/">← Return to Home</a>
+  <footer>Built for Homework 10 · Muhammad Sohaib · ESP32 + I2C</footer>
+</main>
+</body>
+</html>
