@@ -1,0 +1,28 @@
+PROJECT: I2C Smart Room Monitor and Bus Collision Solver
+TECHNOLOGY: I2C only
+
+WOKWI PARTS
+- ESP32 DevKit V1
+- SSD1306 128x64 OLED display (I2C address 0x3C)
+- MPU6050 accelerometer/gyroscope (I2C address 0x69 after AD0 is connected to 3.3V)
+- DS1307 real-time clock (I2C address 0x68)
+- LCD1602 with I2C backpack (I2C address 0x27)
+
+PIN TABLE
+ESP32 GPIO 21 (SDA) -> OLED SDA, MPU6050 SDA, DS1307 SDA, LCD1602 SDA
+ESP32 GPIO 22 (SCL) -> OLED SCL, MPU6050 SCL, DS1307 SCL, LCD1602 SCL
+ESP32 3V3 -> OLED VCC, MPU6050 VCC, MPU6050 AD0
+ESP32 GND -> OLED GND, MPU6050 GND, DS1307 GND, LCD1602 GND
+ESP32 5V/VIN -> DS1307 5V, LCD1602 VCC
+All I2C devices share the same SDA and SCL lines. The MPU6050 AD0 pin is HIGH so it uses 0x69 and does not conflict with the DS1307 at 0x68.
+
+PROJECT IDEA
+The ESP32 scans the I2C bus at startup and prints every detected address to the Serial Monitor. It avoids the common 0x68 address clash by setting the MPU6050 AD0 pin HIGH, moving the MPU6050 to 0x69 while the DS1307 stays at 0x68. The OLED displays live roll and pitch readings plus a scrolling tilt graph, while the LCD shows the DS1307 clock. All four devices communicate over the same two I2C wires, and the program reports missing devices clearly.
+
+MILESTONES
+1. Wire the four I2C devices and confirm all four addresses with the I2C scanner.
+2. Read MPU6050 tilt and DS1307 time; show them on the OLED and LCD.
+3. Add the rolling OLED graph, readable Serial Monitor diagnostics, comments, and final fresh-start testing.
+
+CODING AGENT
+ChatGPT (GPT-6) assisted with the plan, code, and integration. I will review and explain the sketch and wiring before submission.
