@@ -1,11 +1,12 @@
-# Homework 9 — Your Own Web Server
+# Homework 9 + Homework 10 — Flask Server and Embedded Project
 
 ## Project overview
-A Flask backend serving the four required routes:
-- `/` — home page with links to the three destinations
+A Flask backend serving five pages:
+- `/` — home page with four destination buttons
 - `/game` — Homework 6 game
 - `/portfolio` — Homework 8 portfolio
 - `/api` — Screen Universe, a live-data discovery page using the free TVmaze API
+- `/embedded` — Homework 10 I2C Smart Room Monitor project information and Wokwi launch link
 
 ## Run locally
 ```bash
@@ -18,28 +19,25 @@ python app.py
 Open http://127.0.0.1:5000.
 
 ## Deploy on Vercel
-This folder is the Vercel project root. When importing the GitHub repository:
-1. Select the `2028011201-del/Heuser` repository.
-2. Set **Root Directory** to `CS_CRP/Homework_9`.
-3. Keep the detected Python/Flask framework settings and deploy.
-4. No API key or environment variable is required for the TVmaze API.
+The Vercel project root is `CS_CRP/Homework_9`. The GitHub main branch is connected for automatic redeployment. No API key or environment variable is required for the TVmaze API.
 
-Vercel supports Flask applications and can detect the app from `app.py` and dependencies in `requirements.txt`. The app's routes serve the home, game, portfolio, and API pages.
+## Homework 10 — I2C Smart Room Monitor
+The embedded project files are in `embedded/`:
+- `plan.txt`: project plan, parts, pin table and milestones
+- `diagram.json`: ESP32 and four shared I2C devices
+- `sketch.ino`: I2C scanner, address-clash solution, MPU6050 tilt reader, OLED graph, DS1307 clock and Serial Monitor diagnostics
+- `libraries.txt`: Arduino libraries for Wokwi
+- `index.html`: website page at `/embedded/`
 
-## API idea
+I2C address map:
+- LCD1602: 0x27
+- SSD1306 OLED: 0x3C
+- DS1307 RTC: 0x68
+- MPU6050: 0x69 (AD0 connected to 3.3V)
+
+All devices share GPIO 21 (SDA) and GPIO 22 (SCL). The Wokwi project must still be saved in the student's Wokwi account, tested from a fresh page load, and shared publicly. Add the resulting share URL and a genuine screenshot of the running simulation to the embedded page before final submission.
+
+## Homework 9 API idea
 The API page uses TVmaze's public show-search endpoint:
 `https://api.tvmaze.com/search/shows?q=adventure`.
-It is free, does not require an API key, and is not a weather API. The page transforms the returned television-show data into a poster-style discovery wall, with artwork, genres, language and ratings rather than raw JSON or a plain table. It displays a loading message and a friendly error message if the request fails.
-
-## Project folders
-- `app.py`: Flask routes and server-side TVmaze request
-- `requirements.txt`: Python dependencies
-- `home/`: home page
-- `game/`: Homework 6 game copy
-- `portfolio/`: Homework 8 portfolio copy
-- `api/`: live-data page
-- `templates/404.html`: custom not-found page
-- `static/site.css`: shared server-site styling
-
-## Before submission
-Test all four routes on the deployed site. Confirm the game and portfolio assets load, the Homework 7 link still opens, the API error state is friendly, and an unknown route shows the custom 404 page. State the coding agent actually used in your submission.
+It is free, requires no API key, and returns show data that the page displays as a poster-style discovery wall.
