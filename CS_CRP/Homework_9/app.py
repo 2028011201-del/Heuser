@@ -8,6 +8,7 @@ HOME_DIR = os.path.join(BASE_DIR, "home")
 GAME_DIR = os.path.join(BASE_DIR, "game")
 PORTFOLIO_DIR = os.path.join(BASE_DIR, "portfolio")
 API_DIR = os.path.join(BASE_DIR, "api")
+EMBEDDED_DIR = os.path.join(BASE_DIR, "embedded")
 
 
 @app.get("/")
@@ -83,6 +84,21 @@ def api_data():
         return jsonify({
             "error": "The screen universe is taking a short break. Please try again in a moment."
         }), 502
+
+
+@app.get("/embedded")
+def embedded_redirect():
+    return redirect("/embedded/")
+
+
+@app.get("/embedded/")
+def embedded():
+    return send_from_directory(EMBEDDED_DIR, "index.html")
+
+
+@app.get("/embedded/<path:filename>")
+def embedded_files(filename):
+    return send_from_directory(EMBEDDED_DIR, filename)
 
 
 @app.errorhandler(404)
