@@ -9,6 +9,7 @@ GAME_DIR = os.path.join(BASE_DIR, "game")
 PORTFOLIO_DIR = os.path.join(BASE_DIR, "portfolio")
 API_DIR = os.path.join(BASE_DIR, "api")
 EMBEDDED_DIR = os.path.join(BASE_DIR, "embedded")
+VISION_DIR = os.path.join(BASE_DIR, "vision")
 
 
 @app.get("/")
@@ -99,6 +100,21 @@ def embedded():
 @app.get("/embedded/<path:filename>")
 def embedded_files(filename):
     return send_from_directory(EMBEDDED_DIR, filename)
+
+
+@app.get("/vision")
+def vision_redirect():
+    return redirect("/vision/")
+
+
+@app.get("/vision/")
+def vision():
+    return send_from_directory(VISION_DIR, "index.html")
+
+
+@app.get("/vision/<path:filename>")
+def vision_files(filename):
+    return send_from_directory(VISION_DIR, filename)
 
 
 @app.errorhandler(404)
