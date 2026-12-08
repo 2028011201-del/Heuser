@@ -1,14 +1,33 @@
-# Homework 9 + Homework 10 — Flask Server and Embedded Project
+# Homework 9 + 10 + 11 — Flask, Embedded Systems and Computer Vision
 
 ## Project overview
-A Flask backend serving five pages:
-- `/` — home page with four destination buttons
-- `/game` — Homework 6 game
-- `/portfolio` — Homework 8 portfolio
-- `/api` — Screen Universe, a live-data discovery page using the free TVmaze API
-- `/embedded` — Homework 10 I2C Smart Room Monitor project information and Wokwi launch link
+A Flask website with five destinations:
+- `/` — home page
+- `/game/` — Homework 6 game
+- `/portfolio/` — Homework 8 portfolio
+- `/api` — TVmaze-powered Screen Universe page
+- `/embedded/` — Homework 10 ESP32 I2C Smart Room Monitor
+- `/vision/` — Homework 11 Smart Waste Sorter, with client-side image classification
 
-## Run locally
+## Homework 11 — Smart Waste Sorter
+The project classifies a photo into one of six TrashNet material categories: cardboard, glass, metal, paper, plastic, or trash. It is intended as a recycling-awareness helper, not a guarantee of local recycling acceptance.
+
+### Data and training
+- Dataset: [TrashNet by Gary Thung and Mindy Yang](https://github.com/garythung/trashnet), 2,527 labeled images across six classes.
+- Training: a MobileNetV3-Small ImageNet-pretrained backbone with a newly trained classification head; deterministic 80/20 train/test split.
+- Training script: `vision/train.py`.
+- Automation: `.github/workflows/train-vision-model.yml` downloads the dataset, trains the classifier, exports ONNX, checks that the model is below 50 MB, records test accuracy, and commits the model artifact.
+- Model file: `vision/model/waste-classifier.onnx`; test metrics: `vision/model/metrics.json`.
+- Browser inference: ONNX Runtime Web. The image is processed locally in the browser; the prediction page does not upload the selected image to the Flask server or call a cloud prediction API.
+- The model is trained on TrashNet's mostly clean-background object photos. Real-world lighting, clutter, mixed materials, and different local waste practices can reduce accuracy. Always check local recycling guidance.
+
+### Model size and results
+The automated training workflow writes the actual model size and held-out test accuracy to `vision/model/metrics.json`. Do not treat training-set performance as test accuracy. The model must remain below 50 MB.
+
+### AI and tools
+OpenAI ChatGPT assisted with project planning, code, documentation, and integration. GitHub Actions runs the repeatable training/export pipeline. PyTorch/Torchvision train the model, and ONNX Runtime Web runs it in the browser.
+
+### Run locally
 ```bash
 python -m venv .venv
 # Windows: .venv\\Scripts\\activate
@@ -18,26 +37,10 @@ python app.py
 ```
 Open http://127.0.0.1:5000.
 
-## Deploy on Vercel
-The Vercel project root is `CS_CRP/Homework_9`. The GitHub main branch is connected for automatic redeployment. No API key or environment variable is required for the TVmaze API.
-
 ## Homework 10 — I2C Smart Room Monitor
-The embedded project files are in `embedded/`:
-- `plan.txt`: project plan, parts, pin table and milestones
-- `diagram.json`: ESP32 and four shared I2C devices
-- `sketch.ino`: I2C scanner, address-clash solution, MPU6050 tilt reader, OLED graph, DS1307 clock and Serial Monitor diagnostics
-- `libraries.txt`: Arduino libraries for Wokwi
-- `index.html`: website page at `/embedded/`
+Files are in `embedded/`: `plan.txt`, `diagram.json`, `sketch.ino`, `libraries.txt`, and `index.html`.
+The ESP32 shares GPIO 21 (SDA) and GPIO 22 (SCL). LCD1602 is 0x27, OLED is 0x3C, DS1307 is 0x68, and MPU6050 is configured as 0x69 (AD0 connected to 3.3V).
 
-I2C address map:
-- LCD1602: 0x27
-- SSD1306 OLED: 0x3C
-- DS1307 RTC: 0x68
-- MPU6050: 0x69 (AD0 connected to 3.3V)
-
-All devices share GPIO 21 (SDA) and GPIO 22 (SCL). The Wokwi project must still be saved in the student's Wokwi account, tested from a fresh page load, and shared publicly. Add the resulting share URL and a genuine screenshot of the running simulation to the embedded page before final submission.
-
-## Homework 9 API idea
-The API page uses TVmaze's public show-search endpoint:
+## Homework 9 API
+The API page uses the free public TVmaze show-search endpoint:
 `https://api.tvmaze.com/search/shows?q=adventure`.
-It is free, requires no API key, and returns show data that the page displays as a poster-style discovery wall.
