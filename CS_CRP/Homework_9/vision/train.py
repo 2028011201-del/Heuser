@@ -122,3 +122,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Training entry point for the Homework 11 GitHub Actions pipeline.
