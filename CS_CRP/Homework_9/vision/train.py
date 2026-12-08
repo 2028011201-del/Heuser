@@ -54,7 +54,7 @@ def main():
     )
     train_ds = Subset(datasets.ImageFolder(data_dir, transform=train_tf), train_idx)
     test_ds = Subset(datasets.ImageFolder(data_dir, transform=eval_tf), test_idx)
-    train_loader = DataLoader(train_ds, batch_size=32, shuffle=True, num_workers=2)
+    train_loader = DataLoader(train_ds, batch_size=32, shuffle=True, num_workers=0)
     test_loader = DataLoader(test_ds, batch_size=32, shuffle=False, num_workers=2)
 
     weights = models.MobileNet_V3_Small_Weights.DEFAULT
