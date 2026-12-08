@@ -7,6 +7,10 @@ on:
       - ".github/workflows/train-vision-model.yml"
   workflow_dispatch:
 
+concurrency:
+  group: homework-11-model-training
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -43,14 +47,16 @@ jobs:
           print(f"Model size: {size / 1048576:.2f} MB")
           assert size < 50 * 1024 * 1024, "Model must be under 50 MB"
           PY
-      - name: Commit trained model and test metrics
+      - name: Commit trained model and metrics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add CS_CRP/Homework_9/vision/model/waste-classifier.onnx CS_CRP/Homework_9/vision/model/metrics.json
           if ! git diff --cached --quiet; then
             git commit -m "Train and publish Homework 11 waste classifier"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           else
             echo "Model artifact is unchanged."
           fi
