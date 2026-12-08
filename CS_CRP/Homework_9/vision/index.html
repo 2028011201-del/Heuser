@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Waste Sorter | Homework 11</title>
+  <link rel="stylesheet" href="/vision/vision.css">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script defer src="/vision/vision.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="/">← Back to Home</a>
+    <header class="hero">
+      <p class="eyebrow">CS CRP · HOMEWORK 11 · COMPUTER VISION</p>
+      <h1>SMART <span>WASTE SORTER</span></h1>
+      <p class="lead">A small computer-vision helper that identifies the material in a waste-item photo, so people can learn more about sorting everyday waste.</p>
+      <div class="privacy"><span class="dot"></span> Your image stays in this browser. Prediction runs on your device.</div>
+    </header>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">TRY THE MODEL</p><h2>Choose a waste photo</h2></div><span class="tag">6 material classes</span></div>
+      <label class="upload" for="imageInput">
+        <span class="upload-icon">＋</span><strong>Choose an image</strong>
+        <small>JPG, PNG or WEBP · One item in the photo works best</small>
+        <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <div id="previewWrap" class="preview-wrap" hidden><img id="preview" alt="Selected waste item"><button id="clearBtn" class="quiet" type="button">Remove image</button></div>
+      <div class="actions"><button id="predictBtn" class="primary" type="button" disabled>Analyze image</button><span id="status" role="status">Checking the local model…</span></div>
+      <div id="result" class="result" hidden aria-live="polite">
+        <p class="eyebrow">MODEL PREDICTION</p><h2 id="prediction">—</h2><p id="confidence" class="confidence"></p>
+        <div id="bars" class="bars"></div>
+        <p id="guidance" class="guidance"></p>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card"><p class="eyebrow">THE TASK</p><h3>Why this matters</h3><p>Sorting materials correctly can make recycling and waste education easier. This demo recognizes six broad material categories from a single-item photo.</p></article>
+      <article class="info-card"><p class="eyebrow">THE MODEL</p><h3>MobileNetV3-Small</h3><p>A compact image model is fine-tuned on the public TrashNet dataset and exported to ONNX for in-browser inference.</p></article>
+      <article class="info-card"><p class="eyebrow">LIMITATIONS</p><h3>Use your judgement</h3><p>The training photos mostly show isolated items on plain backgrounds. Mixed, dirty, folded or unusual items may be misclassified. Local recycling rules differ.</p></article>
+    </section>
+
+    <section class="footnote">
+      <strong>About this student project</strong>
+      <p>This is an educational demonstration, not an authoritative waste-management service. A prediction is only a suggestion. Check your local recycling guidance before disposing of an item.</p>
+      <p>Dataset: <a href="https://github.com/garythung/trashnet" target="_blank" rel="noreferrer">TrashNet by Gary Thung and Mindy Yang</a>.</p>
+      <p id="metrics">Model details will appear here when the training workflow has finished.</p>
+    </section>
+    <footer>Homework 11 · Browser-based computer vision · <a href="/">Home</a></footer>
+  </main>
+</body>
+</html>
