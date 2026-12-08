@@ -1,0 +1,67 @@
+{
+  "classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "test_accuracy": 0.8023715415019763,
+  "test_images": 506,
+  "model_size_bytes": 6105639,
+  "confusion_matrix": [
+    [
+      74,
+      0,
+      1,
+      4,
+      0,
+      2
+    ],
+    [
+      1,
+      73,
+      10,
+      8,
+      8,
+      0
+    ],
+    [
+      2,
+      1,
+      70,
+      4,
+      3,
+      2
+    ],
+    [
+      13,
+      0,
+      2,
+      101,
+      2,
+      1
+    ],
+    [
+      3,
+      7,
+      3,
+      9,
+      73,
+      2
+    ],
+    [
+      2,
+      1,
+      1,
+      7,
+      1,
+      15
+    ]
+  ],
+  "dataset": "TrashNet (Gary Thung and Mindy Yang)",
+  "split": "80/20 stratified, random_state=42",
+  "architecture": "MobileNetV3-Small, frozen ImageNet backbone, trained six-class head",
+  "input_size": "160x160 RGB"
+}
