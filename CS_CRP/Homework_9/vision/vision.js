@@ -80,14 +80,20 @@ function softmax(values) {
 
 async function makeTensor(file) {
   const bitmap = await createImageBitmap(file);
-  const side = Math.min(bitmap.width, bitmap.height);
-  const sx = (bitmap.width - side) / 2;
-  const sy = (bitmap.height - side) / 2;
+  const scale = 180 / Math.min(bitmap.width, bitmap.height);
+  const resizedWidth = bitmap.width * scale;
+  const resizedHeight = bitmap.height * scale;
+  const cropX = (resizedWidth - 160) / 2;
+  const cropY = (resizedHeight - 160) / 2;
+  const sourceX = cropX / scale;
+  const sourceY = cropY / scale;
+  const sourceWidth = 160 / scale;
+  const sourceHeight = 160 / scale;
   const canvas = document.createElement("canvas");
   canvas.width = 160;
   canvas.height = 160;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(bitmap, sx, sy, side, side, 0, 0, 160, 160);
+  ctx.drawImage(bitmap, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, 160, 160);
   bitmap.close();
   const pixels = ctx.getImageData(0, 0, 160, 160).data;
   const data = new Float32Array(3 * 160 * 160);
